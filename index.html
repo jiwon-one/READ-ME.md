@@ -1,1 +1,719 @@
-abc
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinCore - 미래의 금융 솔루션</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* 네비게이션 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0066ff;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #0066ff;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-login {
+            padding: 10px 20px;
+            background: transparent;
+            color: #0066ff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            color: #0052cc;
+        }
+
+        .btn-start {
+            padding: 10px 25px;
+            background: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-start:hover {
+            background: #0052cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 14px 40px;
+            background: white;
+            color: #0066ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            padding: 14px 40px;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 피처 섹션 */
+        .features {
+            padding: 100px 20px;
+            background: #f8f9fb;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #0066ff;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #0066ff;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 통계 섹션 */
+        .stats {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 48px;
+            color: #0066ff;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* 가격 섹션 */
+        .pricing {
+            padding: 100px 20px;
+            background: #f8f9fb;
+        }
+
+        .pricing-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #0066ff;
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #0066ff;
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            color: #0066ff;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            color: #666;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* FAQ 섹션 */
+        .faq {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f8f9fb;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #0066ff;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e8f0ff;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            color: #666;
+            display: none;
+            background: white;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .faq-toggle {
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        /* CTA 섹션 */
+        .cta {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            padding: 60px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .footer-section a {
+            display: block;
+            margin-bottom: 10px;
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #0066ff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">FinCore</div>
+            <ul class="nav-links">
+                <li><a href="#features">기능</a></li>
+                <li><a href="#pricing">가격</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">문의</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login">로그인</button>
+                <button class="btn-start">시작하기</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>디지털 시대의 금융을 재정의하세요</h1>
+            <p>전 세계 기업들이 신뢰하는 핀테크 솔루션으로 결제, 송금, 자산관리를 한번에 해결하세요.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">무료 체험</button>
+                <button class="btn-secondary">제품 둘러보기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 기능 섹션 -->
+    <section class="features" id="features">
+        <h2 class="section-title">핵심 기능</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">💳</span>
+                <h3>실시간 결제</h3>
+                <p>전 세계 150개 국가에서 즉시 결제 처리. 고급 보안 기술로 모든 거래를 보호합니다.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌍</span>
+                <h3>국제 송금</h3>
+                <p>빠르고 저렴한 국제 송금 서비스. 환율은 실시간으로 업데이트됩니다.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📊</span>
+                <h3>자산 관리</h3>
+                <p>포트폴리오 분석과 투자 조언을 한 대시보드에서 관리하세요.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3>최고 수준의 보안</h3>
+                <p>은행급 암호화와 다중 인증으로 당신의 자산을 안전하게 보호합니다.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>모바일 우선</h3>
+                <p>iOS와 Android에서 완벽하게 최적화된 모바일 앱을 사용하세요.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>API 통합</h3>
+                <p>강력한 REST API로 당신의 시스템과 쉽게 통합할 수 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 통계 섹션 -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h4>500K+</h4>
+                <p>활성 사용자</p>
+            </div>
+            <div class="stat-item">
+                <h4>$2.5B</h4>
+                <p>거래액</p>
+            </div>
+            <div class="stat-item">
+                <h4>150+</h4>
+                <p>지원국가</p>
+            </div>
+            <div class="stat-item">
+                <h4>99.99%</h4>
+                <p>시스템 가동률</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 가격 섹션 -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">투명한 가격</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>기본</h3>
+                <div class="price">₩99,000</div>
+                <p class="price-period">월간</p>
+                <ul class="features-list">
+                    <li>✓ 월 100건의 거래</li>
+                    <li>✓ 기본 API 접근</li>
+                    <li>✓ 이메일 지원</li>
+                    <li>✗ 고급 분석</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">시작하기</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>프로</h3>
+                <div class="price">₩299,000</div>
+                <p class="price-period">월간</p>
+                <ul class="features-list">
+                    <li>✓ 무제한 거래</li>
+                    <li>✓ 고급 API 접근</li>
+                    <li>✓ 우선 지원</li>
+                    <li>✓ 고급 분석</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">추천</button>
+            </div>
+            <div class="pricing-card">
+                <h3>엔터프라이즈</h3>
+                <div class="price">맞춤 가격</div>
+                <p class="price-period">연간</p>
+                <ul class="features-list">
+                    <li>✓ 모든 기능 포함</li>
+                    <li>✓ 전용 계정 매니저</li>
+                    <li>✓ SLA 보장</li>
+                    <li>✓ 맞춤 통합</li>
+                </ul>
+                <button class="btn-primary" style="width: 100%;">문의하기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section class="faq" id="faq">
+        <h2 class="section-title">자주 묻는 질문</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>FinCore를 시작하려면 어떻게 해야 하나요?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    저희 웹사이트에서 계정을 등록하고, 이메일 인증을 완료하면 바로 사용할 수 있습니다. 무료 체험 기간은 30일입니다.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>수수료는 얼마나 되나요?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    결제 수수료는 거래액의 1.5%이며, 국제 송금은 고정 수수료 ₩3,000 + 환율 마진 0.5%입니다. 월간 플랜에 따라 수수료가 할인될 수 있습니다.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>API는 어디서 문서를 볼 수 있나요?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    대시보드의 개발자 섹션에서 전체 API 문서, 코드 샘플, 그리고 테스트 환경을 제공합니다. 기술 지원팀도 24/7 이용 가능합니다.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>데이터 보안은 어떻게 보장되나요?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    은행급 AES-256 암호화, 2FA, 정기적인 보안 감시, 그리고 국제 규정(ISO 27001, SOC 2)을 준수하고 있습니다.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>어떤 결제 수단을 지원하나요?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    신용카드, 체크카드, 계좌이체, 전자지갑, 그리고 주요 암호화폐를 지원합니다. 국가별로 추가 수단이 있을 수 있습니다.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 섹션 -->
+    <section class="cta" id="contact">
+        <h2>지금 바로 시작하세요</h2>
+        <p>무료로 가입하고 30일 동안 모든 기능을 제한 없이 사용해보세요</p>
+        <button class="btn-primary">무료 가입하기</button>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>회사</h4>
+                <a href="#">소개</a>
+                <a href="#">채용</a>
+                <a href="#">블로그</a>
+                <a href="#">뉴스</a>
+            </div>
+            <div class="footer-section">
+                <h4>제품</h4>
+                <a href="#">기능</a>
+                <a href="#">가격</a>
+                <a href="#">API 문서</a>
+                <a href="#">상태</a>
+            </div>
+            <div class="footer-section">
+                <h4>지원</h4>
+                <a href="#">고객 지원</a>
+                <a href="#">문서</a>
+                <a href="#">커뮤니티</a>
+                <a href="#">문의</a>
+            </div>
+            <div class="footer-section">
+                <h4>법적</h4>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">이용약관</a>
+                <a href="#">쿠키 정책</a>
+                <a href="#">보안</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FinCore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            
+            // 다른 모든 FAQ 닫기
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            document.querySelectorAll('.faq-toggle').forEach(item => {
+                if (item !== toggle) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // 현재 항목 토글
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        // 스무스 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
